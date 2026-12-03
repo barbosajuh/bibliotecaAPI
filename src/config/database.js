@@ -35,4 +35,4 @@ export function obterColecao(nomeColecao) {
   }
 
   return banco.collection(nomeColecao);
-}
+};
