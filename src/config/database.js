@@ -1,38 +1,30 @@
-
 import { MongoClient } from 'mongodb';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const url = process.env.MONGODB_URI;
-const nomeBanco = process.env.MONGO_DB;
-if (!url) {
-  throw new Error('MONGODB_URI não foi encontrada no arquivo .env');
-}
-
-const cliente = new MongoClient(url);
-
-let banco;
+const client = new MongoClient(process.env.MONGODB_URI);
 
 export async function conectarBanco() {
-  try {
-    await cliente.connect();
+    try {
+        await client.connect();
+        console.log('MongoDB conectado com sucesso!');
 
-    banco = cliente.db(nomeBanco);
+        db = client.db(process.env.MONGO_DB);
+return db;
 
-    console.log('MongoDB conectado com sucesso!');
-
-    return banco;
-  } catch (erro) {
-    console.error('Erro ao conectar ao MongoDB:', erro);
-    throw erro;
-  }
+    } catch (erro) {
+        console.error('Erro ao conectar ao MongoDB:', erro);
+        throw erro;
+    }
 }
 
-export function obterColecao(nomeColecao) {
-  if (!banco) {
-    throw new Error('Banco de dados não conectado!');
-  }
+let db;
 
-  return banco.collection(nomeColecao);
-};
+export function obterColecao(nomeColecao) {
+    if (!db) {
+        throw new Error('Banco de dados não conectado!');
+    }
+
+    return db.collection(nomeColecao);
+}
